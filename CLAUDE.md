@@ -9,3 +9,4 @@ A gamified personal organization project based on RPG systems.
 ## Guidelines
 
 @.ai/guidelines/general.md
+@.ai/guidelines/backend.md
