@@ -10,3 +10,8 @@
 ## Class names
 
 - Name classes after the feature, with the layer as a suffix: `Habit` (entity), `HabitRepository`, `HabitService`, `HabitController`.
+
+## Database
+
+- Name tables in plural snake_case: `habits`, `habit_week_days`.
+- Name columns in singular snake_case: `start_date`, `frequency_unit`.
