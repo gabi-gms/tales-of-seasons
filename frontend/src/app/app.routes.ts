@@ -1,3 +1,7 @@
 import { Routes } from '@angular/router';
+import { HabitList } from './components/habit-list/habit-list';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  { path: '', redirectTo: 'habitos', pathMatch: 'full' },
+  { path: 'habitos', component: HabitList, title: 'Hábitos' },
+];

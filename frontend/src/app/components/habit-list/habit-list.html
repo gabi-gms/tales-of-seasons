@@ -1,0 +1,32 @@
+<header class="page-header">
+  <h1>Hábitos</h1>
+  <a matButton="filled" routerLink="/habitos/novo">
+    <mat-icon>add</mat-icon>
+    Novo hábito
+  </a>
+</header>
+
+@if (loading()) {
+  <p>Carregando...</p>
+} @else {
+  @for (habit of habits(); track habit.id) {
+    <mat-card appearance="outlined" class="habit">
+      <mat-card-content class="habit-content">
+        <div>
+          <h2 class="habit-name">{{ habit.name }}</h2>
+          <p class="habit-details">{{ frequencyLabel(habit) }} · Prioridade {{ habit.priority }}</p>
+        </div>
+        <div class="habit-actions">
+          <a matIconButton [routerLink]="['/habitos', habit.id, 'editar']" aria-label="Editar hábito">
+            <mat-icon>edit</mat-icon>
+          </a>
+          <button matIconButton type="button" (click)="remove(habit)" aria-label="Remover hábito">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  } @empty {
+    <p>Nenhum hábito ainda. Crie o primeiro!</p>
+  }
+}
