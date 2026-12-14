@@ -1,0 +1,72 @@
+<h1>{{ isEdit() ? 'Editar hábito' : 'Novo hábito' }}</h1>
+
+<form [formGroup]="form" (ngSubmit)="save()" class="habit-form">
+  <mat-form-field>
+    <mat-label>Nome</mat-label>
+    <input matInput formControlName="name" maxlength="100" />
+    <mat-error>Informe o nome.</mat-error>
+  </mat-form-field>
+
+  <div class="row">
+    <mat-form-field>
+      <mat-label>Prioridade</mat-label>
+      <mat-select formControlName="priority">
+        @for (level of levels; track level) {
+          <mat-option [value]="level">{{ level }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Dificuldade</mat-label>
+      <mat-select formControlName="difficulty">
+        @for (level of levels; track level) {
+          <mat-option [value]="level">{{ level }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <mat-form-field>
+    <mat-label>Data de início</mat-label>
+    <input matInput [matDatepicker]="startDatePicker" formControlName="startDate" />
+    <mat-datepicker-toggle matIconSuffix [for]="startDatePicker" />
+    <mat-datepicker #startDatePicker />
+    <mat-error>Informe uma data válida.</mat-error>
+  </mat-form-field>
+
+  <div class="row">
+    <mat-form-field>
+      <mat-label>A cada</mat-label>
+      <input matInput type="number" min="1" formControlName="frequencyInterval" />
+      <mat-error>Use um número a partir de 1.</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Unidade</mat-label>
+      <mat-select formControlName="frequencyUnit">
+        <mat-option value="DAY">dia(s)</mat-option>
+        <mat-option value="WEEK">semana(s)</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (frequencyUnit() === 'WEEK') {
+    <div class="week-days">
+      <span>Dias da semana</span>
+      <mat-button-toggle-group formControlName="weekDays" multiple aria-label="Dias da semana">
+        @for (day of daysOfWeek; track day) {
+          <mat-button-toggle [value]="day">{{ dayLabels[day] }}</mat-button-toggle>
+        }
+      </mat-button-toggle-group>
+      @if (form.hasError('weekDaysRequired') && form.controls.weekDays.touched) {
+        <p class="error">Escolha pelo menos um dia.</p>
+      }
+    </div>
+  }
+
+  <div class="actions">
+    <a matButton routerLink="/habitos">Cancelar</a>
+    <button matButton="filled" type="submit" [disabled]="saving()">Salvar</button>
+  </div>
+</form>
